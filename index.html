@@ -1,0 +1,1973 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EA TEAM SYSTEM</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+  :root{
+    --sr-bg:#0b0d13;
+    --sr-panel:#141722;
+    --sr-panel-2:#171a26;
+    --sr-border:#262a3a;
+    --sr-text:#e8e9ee;
+    --sr-muted:#8b8fa3;
+    --sr-gold:#f0b429;
+    --sr-gold-dim:#8a651c;
+    --sr-teal:#2dd4bf;
+    --sr-danger:#ef4444;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    background:var(--sr-bg);
+    color:var(--sr-text);
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  a{text-decoration:none;}
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-thumb{background:#2a2e40;border-radius:4px;}
+
+  /* ---------- Login ---------- */
+  #loginScreen{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(circle at 20% 20%, #191d2b 0%, var(--sr-bg) 60%);
+  }
+  .login-card{
+    width:100%;
+    max-width:380px;
+    background:var(--sr-panel);
+    border:1px solid var(--sr-border);
+    border-radius:16px;
+    padding:2.25rem 2rem;
+  }
+  .login-logo{
+    width:52px;height:52px;border-radius:12px;
+    background:var(--sr-gold);
+    color:#1a1400;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:.95rem;letter-spacing:.02em;
+    margin-bottom:1rem;
+    overflow:hidden;
+    overflow:hidden;
+  }
+  .sr-logo-img{width:100%;height:100%;object-fit:cover;border-radius:inherit;}
+  .form-control{
+    background:var(--sr-panel-2);
+    border:1px solid var(--sr-border);
+    color:var(--sr-text);
+  }
+  .form-control:focus{
+    background:var(--sr-panel-2);
+    color:var(--sr-text);
+    border-color:var(--sr-gold);
+    box-shadow:0 0 0 .2rem rgba(240,180,41,.15);
+  }
+  .form-select{
+    background-color:var(--sr-panel-2);
+    border:1px solid var(--sr-border);
+    color:var(--sr-text);
+  }
+  .form-select:focus{
+    background-color:var(--sr-panel-2);
+    color:var(--sr-text);
+    border-color:var(--sr-gold);
+    box-shadow:0 0 0 .2rem rgba(240,180,41,.15);
+  }
+  .btn-gold{
+    background:var(--sr-gold);
+    border:none;
+    color:#1a1400;
+    font-weight:600;
+  }
+  .btn-gold:hover{background:#e0a91c;color:#1a1400;}
+
+  /* ---------- App shell ---------- */
+  #appScreen{display:none;}
+  .sr-shell{display:flex;min-height:100vh;}
+  .sr-sidebar{
+    width:260px;
+    flex-shrink:0;
+    background:var(--sr-panel);
+    border-right:1px solid var(--sr-border);
+    padding:1.5rem 1.25rem;
+    display:flex;
+    flex-direction:column;
+  }
+  .sr-brand{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;}
+  .sr-brand-badge{
+    width:42px;height:42px;border-radius:10px;
+    background:var(--sr-gold);color:#1a1400;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:.75rem;letter-spacing:.02em;
+    overflow:hidden;
+  }
+  .sr-brand-title{font-weight:700;font-size:1rem;line-height:1.1;}
+  .sr-brand-sub{color:var(--sr-muted);font-size:.75rem;}
+  .sr-menu-label{
+    color:var(--sr-muted);font-size:.7rem;letter-spacing:.08em;
+    margin:0 0 .5rem .25rem;text-transform:uppercase;
+  }
+  .sr-nav-link{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:.6rem .75rem;border-radius:10px;
+    color:var(--sr-text);font-size:.9rem;font-weight:500;
+    margin-bottom:.15rem;
+  }
+  .sr-nav-link i.bi{margin-right:.6rem;color:var(--sr-muted);}
+  .sr-nav-link:hover{background:var(--sr-panel-2);color:var(--sr-text);}
+  .sr-nav-link.active{background:linear-gradient(90deg,#4a3a10,#2a2410);color:#fff;}
+  .sr-nav-link.active i.bi{color:var(--sr-gold);}
+  .sr-nav-count{color:var(--sr-muted);font-size:.8rem;}
+  .sr-sidebar-footer{
+    margin-top:auto;padding-top:1rem;border-top:1px solid var(--sr-border);
+    display:flex;align-items:center;gap:.65rem;
+  }
+  .sr-avatar{
+    width:36px;height:36px;border-radius:50%;
+    background:#2a2e40;display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:.8rem;flex-shrink:0;
+  }
+  .sr-main{flex:1;min-width:0;padding:1.75rem 2rem 6rem;}
+  .sr-topbar{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap;
+  }
+  .sr-greeting{font-weight:800;font-size:1.6rem;margin:0;}
+  .sr-date{color:var(--sr-muted);font-size:.85rem;}
+  .sr-topbar-actions{display:flex;align-items:center;gap:.75rem;}
+  .sr-icon-btn{
+    width:40px;height:40px;border-radius:10px;
+    background:var(--sr-panel);border:1px solid var(--sr-border);
+    display:flex;align-items:center;justify-content:center;color:var(--sr-text);
+  }
+  .sr-search-input{
+    width:220px;
+    max-width:100%;
+    flex:1 1 160px;
+  }
+
+  /* ---------- Stat cards ---------- */
+  .sr-stat-card{
+    background:var(--sr-panel);border:1px solid var(--sr-border);
+    border-radius:14px;padding:1.1rem 1.25rem;height:100%;
+  }
+  .sr-stat-label{color:var(--sr-muted);font-size:.8rem;margin-bottom:.4rem;}
+  .sr-stat-value{font-size:1.9rem;font-weight:800;line-height:1;margin-bottom:.5rem;}
+  .sr-stat-delta{font-size:.78rem;color:var(--sr-teal);font-weight:600;}
+
+  /* ---------- Panels ---------- */
+  .sr-panel{
+    background:var(--sr-panel);border:1px solid var(--sr-border);
+    border-radius:14px;padding:1.25rem;margin-bottom:1.5rem;
+  }
+  .sr-panel-head{
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;
+  }
+  .sr-panel-title{font-weight:700;font-size:1.05rem;margin:0;}
+  .sr-panel-link{color:var(--sr-gold);font-size:.85rem;font-weight:600;}
+  .sr-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:.65rem 0;border-bottom:1px solid var(--sr-border);gap:.75rem;
+  }
+  .sr-row:last-child{border-bottom:none;}
+  .sr-row-title{font-weight:600;font-size:.9rem;}
+  .sr-row-sub{color:var(--sr-muted);font-size:.78rem;}
+  .sr-dots{
+    background:var(--sr-panel-2);border:1px solid var(--sr-border);
+    border-radius:8px;padding:.3rem .65rem;font-size:.85rem;letter-spacing:2px;
+    color:var(--sr-muted);cursor:pointer;user-select:none;min-width:90px;text-align:center;
+  }
+  .sr-file-icon{
+    width:34px;height:34px;border-radius:8px;background:var(--sr-panel-2);
+    border:1px solid var(--sr-border);flex-shrink:0;
+  }
+  .sr-teal-dot{width:8px;height:8px;border-radius:50%;background:var(--sr-teal);flex-shrink:0;}
+  .sr-scan-cta{
+    display:flex;gap:.75rem;align-items:center;background:var(--sr-panel-2);
+    border:1px solid var(--sr-border);border-radius:12px;padding:.85rem;margin-bottom:1rem;cursor:pointer;
+  }
+  .sr-scan-icon{
+    width:44px;height:44px;border-radius:10px;background:var(--sr-gold);
+    color:#1a1400;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;
+  }
+  .sr-id-chip{
+    background:var(--sr-panel-2);border:1px solid var(--sr-border);
+    border-radius:10px;padding:.6rem .5rem;font-size:.8rem;color:var(--sr-muted);
+    display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  }
+  .sr-id-chip-label{text-align:center;}
+  .sr-id-chip-actions{display:flex;gap:.3rem;}
+  .sr-id-chip-actions .sr-icon-action{width:24px;height:24px;font-size:.68rem;}
+  .sr-empty{color:var(--sr-muted);font-size:.85rem;padding:.75rem 0;}
+  .sr-folder-card{
+    background:var(--sr-panel-2);border:1px solid var(--sr-border);
+    border-radius:12px;padding:1.1rem .75rem .8rem;text-align:center;
+    cursor:pointer;position:relative;height:100%;
+  }
+  .sr-folder-card:hover{border-color:var(--sr-gold-dim);}
+  .sr-folder-card i.bi-folder-fill, .sr-folder-card i.bi-folder2{
+    font-size:1.7rem;color:var(--sr-gold);margin-bottom:.5rem;display:block;
+  }
+  .sr-folder-name{font-weight:600;font-size:.85rem;margin-bottom:.15rem;word-break:break-word;}
+  .sr-folder-count{color:var(--sr-muted);font-size:.72rem;}
+  .sr-folder-actions{position:absolute;top:.4rem;right:.4rem;display:flex;gap:.25rem;}
+  .sr-folder-actions .sr-icon-action{width:24px;height:24px;font-size:.68rem;}
+  .sr-row-actions{display:flex;gap:.35rem;flex-shrink:0;}
+  .sr-icon-action{
+    width:28px;height:28px;border-radius:7px;background:transparent;
+    border:1px solid var(--sr-border);color:var(--sr-muted);
+    display:flex;align-items:center;justify-content:center;font-size:.75rem;
+  }
+  .sr-icon-action:hover{color:var(--sr-text);border-color:var(--sr-gold-dim);background:var(--sr-panel-2);}
+  .sr-icon-action.sr-danger-action:hover{color:var(--sr-danger);border-color:var(--sr-danger);}
+  .sr-preview-trigger{cursor:pointer;}
+
+  /* ---------- Floating AI button ---------- */
+  .sr-fab{
+    position:fixed;bottom:1.5rem;right:2rem;z-index:1040;
+    background:var(--sr-gold);color:#1a1400;border:none;border-radius:999px;
+    padding:.75rem 1.25rem;font-weight:700;display:flex;align-items:center;gap:.5rem;
+    box-shadow:0 8px 24px rgba(240,180,41,.35);
+  }
+
+  .modal-content{background:var(--sr-panel);border:1px solid var(--sr-border);color:var(--sr-text);}
+  .btn-outline-gold{border:1px solid var(--sr-gold-dim);color:var(--sr-gold);}
+  .btn-outline-gold:hover{background:var(--sr-gold);color:#1a1400;}
+  .sr-demo-banner{
+    background:#241c08;border:1px solid #5a4213;color:#f0c96b;
+    border-radius:10px;padding:.6rem 1rem;font-size:.8rem;margin-bottom:1.25rem;
+  }
+  .sr-preview-dialog{
+    max-width:min(1400px, 95vw);
+  }
+  .sr-preview-frame-wrap{
+    width:100%;
+    height:75vh;
+  }
+  .sr-preview-hint{
+    font-size:.66rem;
+    padding:.2rem .75rem;
+    line-height:1.2;
+  }
+  .sr-preview-footer{
+    padding:.35rem .75rem;
+    gap:.4rem;
+  }
+  .sr-preview-footer .btn{padding:.2rem .6rem;font-size:.8rem;}
+
+  @media (max-width:991px){
+    .sr-sidebar{position:fixed;left:-280px;top:0;bottom:0;z-index:1050;transition:left .2s;width:260px;overflow-y:auto;}
+    .sr-sidebar.open{left:0;}
+    .sr-main{padding:1.25rem 1rem 6rem;}
+    .sr-preview-frame-wrap{height:65vh;}
+  }
+
+  @media (max-width:575px){
+    .login-card{padding:1.75rem 1.25rem;max-width:100%;}
+    .sr-greeting{font-size:1.3rem;}
+    .sr-topbar{gap:.6rem;}
+    .sr-topbar-actions{width:100%;}
+    .sr-search-input{flex:1 1 auto;}
+    .sr-stat-value{font-size:1.6rem;}
+    .sr-panel{padding:1rem;}
+    .sr-row{flex-wrap:wrap;row-gap:.5rem;}
+    .sr-row-actions{margin-left:auto;}
+    .sr-preview-frame-wrap{height:55vh;}
+    .modal-dialog{margin:.75rem;}
+    .sr-fab{right:1rem;bottom:1rem;padding:.65rem 1rem;font-size:.85rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= LOCK SCREEN ================= -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">
+      <span id="loginLogoText">RTC</span>
+      <img id="loginLogoImg" class="sr-logo-img d-none" alt="Logo">
+    </div>
+    <h1 class="h4 fw-bold mb-1">EA TEAM SYSTEM</h1>
+    <p class="text-muted small mb-4" id="lockSubtitle">Checking setup&hellip;</p>
+    <div id="loginError" class="alert alert-danger py-2 small d-none"></div>
+
+    <!-- Returning user: enter existing passcode -->
+    <form id="unlockForm" class="d-none">
+      <div class="mb-3">
+        <label class="form-label small text-muted">Passcode</label>
+        <input type="password" class="form-control text-center" style="letter-spacing:4px;font-size:1.2rem;" id="unlockPasscode" autocomplete="current-password" required autofocus>
+      </div>
+      <button type="submit" class="btn btn-gold w-100 py-2">Unlock</button>
+    </form>
+
+    <!-- First run: no passcode set yet -->
+    <form id="setupForm" class="d-none">
+      <div class="mb-3">
+        <label class="form-label small text-muted">Your Name</label>
+        <input type="text" class="form-control" id="setupName" placeholder="e.g. Ram" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label small text-muted">Create Passcode</label>
+        <input type="password" class="form-control" id="setupPasscode" minlength="4" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label small text-muted">Confirm Passcode</label>
+        <input type="password" class="form-control" id="setupPasscodeConfirm" minlength="4" required>
+      </div>
+      <button type="submit" class="btn btn-gold w-100 py-2">Set Passcode &amp; Continue</button>
+    </form>
+
+    <p class="text-muted small mt-3 mb-0" id="demoHint"></p>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="appScreen">
+<div class="sr-shell">
+
+  <!-- Sidebar -->
+  <aside class="sr-sidebar" id="sidebar">
+    <div class="sr-brand">
+      <div class="sr-brand-badge">
+        <span id="brandLogoText">RTC</span>
+        <img id="brandLogoImg" class="sr-logo-img d-none" alt="Logo">
+      </div>
+      <div>
+        <div class="sr-brand-title">EA TEAM SYSTEM</div>
+        <div class="sr-brand-sub">RTC Internal</div>
+      </div>
+    </div>
+    <div class="sr-menu-label">Menu</div>
+    <nav class="mb-3">
+      <a href="#dashboard" class="sr-nav-link active" data-section="dashboard"><span><i class="bi bi-grid-1x2-fill"></i>Dashboard</span></a>
+      <a href="#credentials" class="sr-nav-link" data-section="credentials"><span><i class="bi bi-key-fill"></i>Credentials</span><span class="sr-nav-count" data-count="credentials">0</span></a>
+      <a href="#contacts" class="sr-nav-link" data-section="contacts"><span><i class="bi bi-person-lines-fill"></i>Contacts</span><span class="sr-nav-count" data-count="contacts">0</span></a>
+      <a href="#links" class="sr-nav-link" data-section="links"><span><i class="bi bi-link-45deg"></i>Links</span><span class="sr-nav-count" data-count="links">0</span></a>
+      <a href="#ids" class="sr-nav-link" data-section="ids"><span><i class="bi bi-person-vcard-fill"></i>ID's</span><span class="sr-nav-count" data-count="ids">0</span></a>
+      <a href="#eaDocuments" class="sr-nav-link" data-section="eaDocuments"><span><i class="bi bi-folder-fill"></i>EA Document Vault</span><span class="sr-nav-count" data-count="eaDocuments">0</span></a>
+    </nav>
+    <div class="sr-sidebar-footer">
+      <div class="sr-avatar" id="sidebarAvatar">SR</div>
+      <div class="flex-grow-1">
+        <div class="fw-semibold small" id="sidebarName">EA Team</div>
+        <div class="text-muted" style="font-size:.72rem;">Administrator</div>
+      </div>
+      <button class="btn btn-sm btn-outline-secondary" id="settingsBtn" title="Settings"><i class="bi bi-gear"></i></button>
+      <button class="btn btn-sm btn-outline-secondary" id="logoutBtn" title="Log out"><i class="bi bi-box-arrow-right"></i></button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="sr-main">
+    <button class="btn btn-sm btn-outline-secondary d-lg-none mb-3" id="menuToggle"><i class="bi bi-list"></i> Menu</button>
+
+    <div id="demoBanner" class="sr-demo-banner d-none">
+      <i class="bi bi-info-circle me-1"></i>
+      Running in <strong>demo mode</strong> with sample data stored only in this browser. Connect your Google Apps Script URL in <code>index.html</code> to use your real Google Sheet.
+    </div>
+
+    <div class="sr-topbar">
+      <div>
+        <h1 class="sr-greeting" id="greetingText">Good day, EA Team</h1>
+        <div class="sr-date" id="dateText"></div>
+      </div>
+      <div class="sr-topbar-actions">
+        <input type="text" class="form-control sr-search-input" placeholder="Search records, contacts, links..." id="globalSearch">
+        <div class="sr-avatar" id="topbarAvatar">SR</div>
+      </div>
+    </div>
+
+    <!-- Dashboard view -->
+    <div id="dashboardView">
+    <!-- Stat cards -->
+    <div class="row g-3 mb-1">
+      <div class="col-6 col-lg-3">
+        <div class="sr-stat-card">
+          <div class="sr-stat-label">Saved Credentials</div>
+          <div class="sr-stat-value" id="statCredentials">0</div>
+          <div class="sr-stat-delta" id="statCredentialsDelta">+0 this week</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="sr-stat-card">
+          <div class="sr-stat-label">Contacts (Scanned)</div>
+          <div class="sr-stat-value" id="statContacts">0</div>
+          <div class="sr-stat-delta" id="statContactsDelta">+0 this week</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="sr-stat-card">
+          <div class="sr-stat-label">Links</div>
+          <div class="sr-stat-value" id="statLinks">0</div>
+          <div class="sr-stat-delta" id="statLinksDelta">+0 this week</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-3">
+      <!-- Left column -->
+      <div class="col-lg-7">
+        <div class="sr-panel">
+          <div class="sr-panel-head">
+            <h2 class="sr-panel-title">Credentials</h2>
+            <div class="d-flex align-items-center gap-3">
+              <a href="#" class="sr-panel-link" data-add="credential">+ Add</a>
+              <a href="#" class="sr-panel-link" data-section-link="credentials">View all &rarr;</a>
+            </div>
+          </div>
+          <div id="credentialsList"></div>
+        </div>
+
+        <div class="sr-panel">
+          <div class="sr-panel-head">
+            <h2 class="sr-panel-title">EA Document Vault</h2>
+            <div class="d-flex align-items-center gap-3">
+              <a href="#" class="sr-panel-link" data-add="eaDocument">+ Add</a>
+              <a href="#" class="sr-panel-link" data-section-link="eaDocuments">View all &rarr;</a>
+            </div>
+          </div>
+          <div id="eaDocumentsList"></div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div class="col-lg-5">
+        <div class="sr-panel">
+          <div class="sr-panel-head">
+            <h2 class="sr-panel-title">Contacts</h2>
+            <a href="#" class="sr-panel-link" data-section-link="contacts">View all &rarr;</a>
+          </div>
+          <div class="sr-scan-cta" id="scanCardBtn">
+            <div class="sr-scan-icon"><i class="bi bi-camera-fill"></i></div>
+            <div>
+              <div class="fw-semibold small">Scan Business / Client Card</div>
+              <div class="text-muted" style="font-size:.75rem;">Auto-saves name, company, number, email</div>
+            </div>
+          </div>
+          <div id="contactsList"></div>
+          <a href="#" class="sr-panel-link d-inline-block mt-2" data-add="contact">+ Add contact manually</a>
+        </div>
+
+        <div class="sr-panel">
+          <div class="sr-panel-head">
+            <h2 class="sr-panel-title">Links</h2>
+            <div class="d-flex align-items-center gap-3">
+              <a href="#" class="sr-panel-link" data-add="link">+ Add</a>
+              <a href="#" class="sr-panel-link" data-section-link="links">View all &rarr;</a>
+            </div>
+          </div>
+          <div id="linksList"></div>
+        </div>
+
+        <div class="sr-panel">
+          <div class="sr-panel-head">
+            <h2 class="sr-panel-title">ID's</h2>
+            <div class="d-flex align-items-center gap-3">
+              <a href="#" class="sr-panel-link" data-add="id">+ Add</a>
+              <a href="#" class="sr-panel-link" data-section-link="ids">View all &rarr;</a>
+            </div>
+          </div>
+          <div class="row g-2" id="idsList"></div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <!-- /Dashboard view -->
+
+    <!-- Section (full list) view -->
+    <div id="sectionView" class="d-none">
+      <a href="#" id="backToDashboard" class="text-muted small d-inline-flex align-items-center gap-1 mb-3"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+      <div class="sr-panel-head mb-2">
+        <h2 class="sr-greeting" style="font-size:1.4rem;" id="sectionTitle">Credentials</h2>
+        <a href="#" class="btn btn-gold btn-sm" id="sectionAddBtn" data-add="credential">+ Add</a>
+      </div>
+      <div class="sr-panel">
+        <div id="sectionList"></div>
+      </div>
+    </div>
+    <!-- /Section view -->
+  </main>
+</div>
+</div>
+
+<!-- Floating AI button -->
+<button class="sr-fab d-none" id="aiFab"><i class="bi bi-stars"></i> Ask AI Assistant</button>
+
+<!-- ============ Modals ============ -->
+<div class="modal fade" id="addModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title" id="addModalTitle">Add</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div id="addModalError" class="alert alert-danger py-2 small d-none"></div>
+        <form id="addModalForm"></form>
+      </div>
+      <div class="modal-footer border-secondary">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-gold" id="addModalSubmit">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="scanModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title">Scan Business / Client Card</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div id="scanModalBody">
+          <p class="text-muted small">Upload a photo of the card. This uses Groq Vision to auto-fill the contact's name, company, phone and email.</p>
+          <input type="file" accept="image/*" class="form-control mb-3" id="scanFileInput">
+          <div class="alert alert-warning py-2 small d-none" id="scanKeyWarning">
+            <i class="bi bi-exclamation-triangle me-1"></i>
+            The Groq key hasn't been configured in Apps Script yet (<code>GROQ_API_KEY</code> script property). Scanning will fall back to a manual entry form until it's set — see SETUP.md.
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-secondary">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-gold" id="scanSubmitBtn">Scan &amp; Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="previewModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered sr-preview-dialog">
+    <div class="modal-content">
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title" id="previewModalTitle">Preview</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="sr-preview-frame-wrap bg-black">
+          <iframe id="previewFrame" src="about:blank" style="border:0;width:100%;height:100%;"></iframe>
+        </div>
+        <p class="sr-preview-hint text-muted mb-0">If nothing appears above, this site doesn't allow in-app previews.</p>
+      </div>
+      <div class="modal-footer border-secondary sr-preview-footer">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <a href="#" target="_blank" rel="noopener" id="previewOpenBtn" class="btn btn-sm btn-gold">Open Full View <i class="bi bi-box-arrow-up-right"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="settingsModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title">Settings</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div id="settingsError" class="alert alert-danger py-2 small d-none"></div>
+        <div id="settingsSuccess" class="alert alert-success py-2 small d-none"></div>
+        <form id="settingsForm">
+          <div class="mb-3">
+            <label class="form-label small text-muted">Display Name</label>
+            <input type="text" class="form-control" id="settingsName">
+          </div>
+          <hr class="border-secondary">
+          <p class="small text-muted mb-2">System Logo</p>
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="sr-brand-badge" style="width:52px;height:52px;flex-shrink:0;">
+              <span id="settingsLogoText">RTC</span>
+              <img id="settingsLogoImg" class="sr-logo-img d-none" alt="Logo">
+            </div>
+            <div class="flex-grow-1">
+              <input type="file" accept="image/*" class="form-control form-control-sm" id="settingsLogoFile">
+              <div class="form-text text-muted">Small square icon works best — under 30KB.</div>
+              <button type="button" class="btn btn-sm btn-outline-secondary mt-2" id="settingsRemoveLogoBtn">Remove logo</button>
+            </div>
+          </div>
+          <hr class="border-secondary">
+          <p class="small text-muted mb-2">Change passcode (leave the three fields below blank to keep it as-is)</p>
+          <div class="mb-3">
+            <label class="form-label small text-muted">Current Passcode</label>
+            <input type="password" class="form-control" id="settingsCurrentPasscode" autocomplete="current-password">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small text-muted">New Passcode</label>
+            <input type="password" class="form-control" id="settingsNewPasscode" minlength="4" autocomplete="new-password">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small text-muted">Confirm New Passcode</label>
+            <input type="password" class="form-control" id="settingsNewPasscodeConfirm" minlength="4" autocomplete="new-password">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer border-secondary">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-gold" id="settingsSubmit">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="confirmModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center pt-4 pb-2">
+        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:56px;height:56px;border-radius:50%;background:rgba(239,68,68,.12);">
+          <i class="bi bi-exclamation-triangle-fill" style="font-size:1.4rem;color:var(--sr-danger);"></i>
+        </div>
+        <h5 class="mb-2" id="confirmModalTitle">Delete this item?</h5>
+        <p class="text-muted small mb-0" id="confirmModalBody">This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer border-secondary justify-content-center pb-4 pt-3">
+        <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger px-4" id="confirmModalAction">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* =========================================================================
+   CONFIG — set this to your deployed Apps Script Web App URL to go live.
+   Leave blank to run in local demo mode (sample data, saved in localStorage).
+   ========================================================================= */
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzR5Srgv6ENMixiQniOVZQ4vFx-xEjv4OPksBlXMxpmBh-U9Z1WB239_1KvFddrMsI/exec";
+
+const DEMO_MODE = !APPS_SCRIPT_URL;
+const DEMO_PASSWORD = "1234";
+const LS_DB_KEY = "sirram_demo_db";
+const LS_SESSION_KEY = "sirram_session";
+
+/* ---------------- Safe storage ----------------
+   Some embedded WebViews (e.g. MIT App Inventor's WebViewer) don't enable
+   DOM Storage, which makes window.localStorage null — calling .setItem on
+   it then throws. Fall back to an in-memory store in that case so the app
+   still works; the only cost is the session/demo data won't survive a full
+   page reload in that specific environment. */
+const memoryStorage = {};
+const safeStorage = (function(){
+  try{
+    if(typeof localStorage !== "undefined" && localStorage !== null){
+      const testKey = "__sr_storage_test__";
+      localStorage.setItem(testKey, "1");
+      localStorage.removeItem(testKey);
+      return localStorage;
+    }
+  }catch(e){ /* fall through to in-memory fallback */ }
+  return {
+    getItem: (k) => Object.prototype.hasOwnProperty.call(memoryStorage, k) ? memoryStorage[k] : null,
+    setItem: (k, v) => { memoryStorage[k] = String(v); },
+    removeItem: (k) => { delete memoryStorage[k]; }
+  };
+})();
+
+/* ---------------- Demo seed data ---------------- */
+const DEMO_SEED = {
+  credentials: [
+    {id:1, name:"Lazada Account", type:"App / Web", login:"seller@rtc.ph", password:"L4z@da!2024", notes:"", dateAdded: daysAgo(2)},
+    {id:2, name:"Rockwell Account", type:"Username + Password", login:"rtc_admin", password:"R0ckw3ll#88", notes:"", dateAdded: daysAgo(5)},
+    {id:3, name:"LinkedIn Account", type:"Email + Password", login:"sirram@rameshtrading.com.ph", password:"L1nk3d!nPass", notes:"", dateAdded: daysAgo(9)}
+  ],
+  contacts: [
+    {id:1, name:"Albert Tolentino", company:"Tolentino Hardware", phone:"0917 123 4567", email:"albert@tolentinohw.ph", source:"scanned", dateAdded: daysAgo(1)},
+    {id:2, name:"Ma. Ana Diaz", company:"Diaz Trading Corp", phone:"0918 222 3344", email:"ana.diaz@diaztrading.com", source:"manual", dateAdded: daysAgo(3)},
+    {id:3, name:"Juan Dela Cruz", company:"JDC Supply", phone:"0920 555 7788", email:"juan@jdcsupply.ph", source:"scanned", dateAdded: daysAgo(6)}
+  ],
+  links: [
+    {id:1, label:"RTC Stock PO/PR Checker", url:"sheet.new/rtc-po", category:"Internal Tool", dateAdded: daysAgo(4)},
+    {id:2, label:"Showroom Visit Monitor", url:"sheet.new/svm", category:"Internal Tool", dateAdded: daysAgo(7)},
+    {id:3, label:"Tradeshow 2026 Checklist", url:"app/tradeshow", category:"Planning", dateAdded: daysAgo(10)}
+  ],
+  linkCategories: [
+    {id:1, name:"Internal Tool", dateAdded: daysAgo(7)},
+    {id:2, name:"Planning", dateAdded: daysAgo(10)}
+  ],
+  ids: [
+    {id:1, label:"Company ID", fileLink:"", dateAdded: daysAgo(20)},
+    {id:2, label:"Driver's Lic", fileLink:"", dateAdded: daysAgo(30)},
+    {id:3, label:"SSS / UMID", fileLink:"", dateAdded: daysAgo(40)}
+  ],
+  eaDocuments: [],
+  eaDocumentCategories: []
+};
+
+function daysAgo(n){
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return d.toISOString();
+}
+
+/* ---------------- Demo "DB" persistence (localStorage) ---------------- */
+function loadDemoDB(){
+  const raw = safeStorage.getItem(LS_DB_KEY);
+  if(raw){
+    try{ return JSON.parse(raw); }catch(e){ /* fall through to reseed */ }
+  }
+  safeStorage.setItem(LS_DB_KEY, JSON.stringify(DEMO_SEED));
+  return JSON.parse(JSON.stringify(DEMO_SEED));
+}
+function saveDemoDB(db){
+  safeStorage.setItem(LS_DB_KEY, JSON.stringify(db));
+}
+
+/* ---------------- API layer ---------------- */
+function apiCall(action, payload){
+  if(DEMO_MODE){
+    return demoApiCall(action, payload);
+  }
+  // Uses XMLHttpRequest rather than fetch() for broader compatibility with
+  // older/embedded WebViews (e.g. MIT App Inventor's WebViewer), which have
+  // historically had inconsistent fetch() support.
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    try{
+      xhr.open("POST", APPS_SCRIPT_URL, true);
+    }catch(err){
+      reject(new Error("Could not open request: " + err.message));
+      return;
+    }
+    xhr.timeout = 20000;
+    xhr.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+    xhr.onload = function(){
+      if(xhr.status >= 200 && xhr.status < 300){
+        try{
+          resolve(JSON.parse(xhr.responseText));
+        }catch(err){
+          reject(new Error("Server response wasn't valid JSON (HTTP " + xhr.status + "): " + String(xhr.responseText).slice(0, 120)));
+        }
+      } else {
+        reject(new Error("Request failed — HTTP " + xhr.status + (xhr.statusText ? " " + xhr.statusText : "")));
+      }
+    };
+    xhr.onerror = function(){
+      reject(new Error("Network error (status " + xhr.status + "). The request may have been blocked — no internet, CORS, or the WebView blocked cross-origin access."));
+    };
+    xhr.ontimeout = function(){
+      reject(new Error("Request timed out after 20 seconds."));
+    };
+    xhr.send(JSON.stringify({action, ...payload}));
+  });
+}
+
+function demoApiCall(action, payload){
+  const db = loadDemoDB();
+  if(!db.admin) db.admin = {name:"Demo User", passcode: DEMO_PASSWORD};
+  switch(action){
+    case "checkSetup":
+      return {ok:true, hasPasscode: !!(db.admin && db.admin.passcode), logoUrl: db.admin.logoUrl || "", groqConfigured: false};
+    case "verifyPasscode": {
+      if(db.admin.passcode && payload.passcode === db.admin.passcode){
+        return {ok:true, name: db.admin.name || "Admin", logoUrl: db.admin.logoUrl || ""};
+      }
+      return {ok:false, error:"Incorrect passcode."};
+    }
+    case "changePasscode": {
+      if(payload.newPasscode){
+        if(String(payload.newPasscode).length < 4) return {ok:false, error:"New passcode must be at least 4 characters."};
+        if(db.admin.passcode && payload.currentPasscode !== db.admin.passcode){
+          return {ok:false, error:"Current passcode is incorrect."};
+        }
+        db.admin.passcode = payload.newPasscode;
+      }
+      if(payload.displayName !== undefined && payload.displayName !== null){
+        db.admin.name = payload.displayName;
+      }
+      if(payload.logoUrl){
+        db.admin.logoUrl = payload.logoUrl;
+      } else if(payload.removeLogo){
+        db.admin.logoUrl = "";
+      }
+      saveDemoDB(db);
+      return {ok:true, logoUrl: db.admin.logoUrl || ""};
+    }
+    case "getAll":
+      return {ok:true, data: db};
+    case "addCredential": case "addContact": case "addLink": case "addID": case "addEADocument": {
+      const map = {addCredential:"credentials", addContact:"contacts", addLink:"links", addID:"ids", addEADocument:"eaDocuments"};
+      const key = map[action];
+      const list = db[key];
+      const nextId = list.length ? Math.max(...list.map(x=>x.id)) + 1 : 1;
+      const entry = {...payload.entry, id: nextId, dateAdded: new Date().toISOString()};
+      list.unshift(entry);
+      saveDemoDB(db);
+      return {ok:true, entry};
+    }
+    case "addLinkCategory": case "addEADocumentCategory": {
+      const map = {addLinkCategory:"linkCategories", addEADocumentCategory:"eaDocumentCategories"};
+      const key = map[action];
+      const list = db[key] || (db[key] = []);
+      const nextId = list.length ? Math.max(...list.map(x=>x.id)) + 1 : 1;
+      const entry = {...payload.entry, id: nextId, dateAdded: new Date().toISOString()};
+      list.unshift(entry);
+      saveDemoDB(db);
+      return {ok:true, entry};
+    }
+    case "deleteLinkCategory": case "deleteEADocumentCategory": {
+      const map = {deleteLinkCategory:["linkCategories","links"], deleteEADocumentCategory:["eaDocumentCategories","eaDocuments"]};
+      const [catKey, itemKey] = map[action];
+      const list = db[catKey] || [];
+      const cat = list.find(c => String(c.id) === String(payload.id));
+      if(cat){
+        (db[itemKey] || []).forEach(x => { if((x.category || "") === cat.name) x.category = ""; });
+      }
+      db[catKey] = list.filter(c => String(c.id) !== String(payload.id));
+      saveDemoDB(db);
+      return {ok:true};
+    }
+    case "updateLinkCategory": case "updateEADocumentCategory": {
+      const map = {updateLinkCategory:["linkCategories","links"], updateEADocumentCategory:["eaDocumentCategories","eaDocuments"]};
+      const [catKey, itemKey] = map[action];
+      const list = db[catKey] || [];
+      const cat = list.find(c => String(c.id) === String(payload.id));
+      if(!cat) return {ok:false, error:"Folder not found"};
+      const newName = (payload.entry && payload.entry.name || "").trim();
+      if(!newName) return {ok:false, error:"Folder name is required."};
+      if(cat.name !== newName){
+        (db[itemKey] || []).forEach(x => { if((x.category || "") === cat.name) x.category = newName; });
+      }
+      cat.name = newName;
+      saveDemoDB(db);
+      return {ok:true};
+    }
+    case "updateCredential": case "updateContact": case "updateLink": case "updateID": case "updateEADocument": {
+      const map = {updateCredential:"credentials", updateContact:"contacts", updateLink:"links", updateID:"ids", updateEADocument:"eaDocuments"};
+      const key = map[action];
+      const list = db[key];
+      const idx = list.findIndex(x => String(x.id) === String(payload.id));
+      if(idx === -1) return {ok:false, error:"Not found"};
+      list[idx] = Object.assign({}, list[idx], payload.entry, {id: list[idx].id});
+      saveDemoDB(db);
+      return {ok:true, entry:list[idx]};
+    }
+    case "deleteCredential": case "deleteContact": case "deleteLink": case "deleteID": case "deleteEADocument": {
+      const map = {deleteCredential:"credentials", deleteContact:"contacts", deleteLink:"links", deleteID:"ids", deleteEADocument:"eaDocuments"};
+      const key = map[action];
+      db[key] = db[key].filter(x => String(x.id) !== String(payload.id));
+      saveDemoDB(db);
+      return {ok:true};
+    }
+    default:
+      return {ok:false, error:"Unknown action"};
+  }
+}
+
+/* ---------------- State ---------------- */
+let DB = {credentials:[], contacts:[], links:[], linkCategories:[], ids:[], eaDocuments:[], eaDocumentCategories:[]};
+
+/* ---------------- Session / Login ---------------- */
+function getSession(){
+  try{ return JSON.parse(safeStorage.getItem(LS_SESSION_KEY) || "null"); }catch(e){ return null; }
+}
+function setSession(session){ safeStorage.setItem(LS_SESSION_KEY, JSON.stringify(session)); }
+function clearSession(){ safeStorage.removeItem(LS_SESSION_KEY); }
+
+async function initLockScreen(){
+  const errBox = document.getElementById("loginError");
+  errBox.classList.add("d-none");
+  try{
+    const res = await apiCall("checkSetup", {});
+    applyLogo(res.logoUrl || "");
+    if(res.ok && !res.hasPasscode){
+      document.getElementById("lockSubtitle").textContent = "Set up a passcode to secure your system";
+      document.getElementById("setupForm").classList.remove("d-none");
+      document.getElementById("setupName").focus();
+    } else {
+      document.getElementById("lockSubtitle").textContent = "Enter your passcode to continue";
+      document.getElementById("unlockForm").classList.remove("d-none");
+      document.getElementById("unlockPasscode").focus();
+    }
+  }catch(err){
+    document.getElementById("lockSubtitle").textContent = "Enter your passcode to continue";
+    document.getElementById("unlockForm").classList.remove("d-none");
+  }
+}
+
+document.getElementById("unlockForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const passcode = document.getElementById("unlockPasscode").value;
+  const errBox = document.getElementById("loginError");
+  errBox.classList.add("d-none");
+  try{
+    const res = await apiCall("verifyPasscode", {passcode});
+    if(res.ok){
+      setSession({name: res.name || "Admin", logoUrl: res.logoUrl || ""});
+      showApp();
+    } else {
+      errBox.textContent = res.error || "Incorrect passcode.";
+      errBox.classList.remove("d-none");
+      document.getElementById("unlockPasscode").value = "";
+      document.getElementById("unlockPasscode").focus();
+    }
+  }catch(err){
+    errBox.textContent = "Could not reach the server: " + (err && err.message ? err.message : String(err));
+    errBox.classList.remove("d-none");
+  }
+});
+
+document.getElementById("setupForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const name = document.getElementById("setupName").value.trim();
+  const p1 = document.getElementById("setupPasscode").value;
+  const p2 = document.getElementById("setupPasscodeConfirm").value;
+  const errBox = document.getElementById("loginError");
+  errBox.classList.add("d-none");
+  if(p1 !== p2){
+    errBox.textContent = "Passcodes don't match.";
+    errBox.classList.remove("d-none");
+    return;
+  }
+  if(p1.length < 4){
+    errBox.textContent = "Passcode must be at least 4 characters.";
+    errBox.classList.remove("d-none");
+    return;
+  }
+  try{
+    const res = await apiCall("changePasscode", {newPasscode: p1, displayName: name});
+    if(res.ok){
+      setSession({name: name || "Admin", logoUrl: res.logoUrl || ""});
+      showApp();
+    } else {
+      errBox.textContent = res.error || "Could not set up passcode.";
+      errBox.classList.remove("d-none");
+    }
+  }catch(err){
+    errBox.textContent = "Could not reach the server: " + (err && err.message ? err.message : String(err));
+    errBox.classList.remove("d-none");
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", function(){
+  clearSession();
+  document.getElementById("appScreen").style.display = "none";
+  document.getElementById("loginScreen").style.display = "flex";
+  document.getElementById("unlockForm").classList.add("d-none");
+  document.getElementById("setupForm").classList.add("d-none");
+  document.getElementById("unlockPasscode").value = "";
+  document.getElementById("loginError").classList.add("d-none");
+  initLockScreen();
+});
+
+function showApp(){
+  const session = getSession();
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("appScreen").style.display = "block";
+  document.getElementById("demoBanner").classList.toggle("d-none", !DEMO_MODE);
+  const name = (session && session.name) || "EA Team";
+  document.getElementById("sidebarName").textContent = name;
+  document.getElementById("sidebarAvatar").textContent = initials(name);
+  document.getElementById("topbarAvatar").textContent = initials(name);
+  applyLogo((session && session.logoUrl) || "");
+  setGreeting(name);
+  refreshAll();
+}
+
+function initials(name){
+  return name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("") || "SR";
+}
+
+function setGreeting(name){
+  const hour = new Date().getHours();
+  const part = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  document.getElementById("greetingText").textContent = `${part}, ${name}`;
+  document.getElementById("dateText").textContent = new Date().toLocaleDateString(undefined, {weekday:"long", year:"numeric", month:"long", day:"numeric"});
+}
+
+/* ---------------- Data load + render ---------------- */
+async function refreshAll(){
+  const res = await apiCall("getAll", {});
+  if(res.ok){
+    DB = res.data;
+    renderAll();
+  }
+}
+
+function renderAll(){
+  renderCounts();
+  renderStats();
+  renderCredentials();
+  renderContacts();
+  renderLinks();
+  renderEADocuments();
+  renderIDs();
+  if(currentView !== "dashboard") renderSectionList(currentView);
+}
+
+function renderCounts(){
+  document.querySelectorAll("[data-count]").forEach(el=>{
+    const key = el.getAttribute("data-count");
+    el.textContent = (DB[key] || []).length;
+  });
+}
+
+function weekDelta(list){
+  const weekAgo = Date.now() - 7*24*60*60*1000;
+  return list.filter(x => new Date(x.dateAdded).getTime() >= weekAgo).length;
+}
+
+function renderStats(){
+  document.getElementById("statCredentials").textContent = DB.credentials.length;
+  document.getElementById("statCredentialsDelta").textContent = `+${weekDelta(DB.credentials)} this week`;
+  document.getElementById("statContacts").textContent = DB.contacts.length;
+  document.getElementById("statContactsDelta").textContent = `+${weekDelta(DB.contacts)} this week`;
+  document.getElementById("statLinks").textContent = DB.links.length;
+  document.getElementById("statLinksDelta").textContent = `+${weekDelta(DB.links)} this week`;
+}
+
+/* ---------------- Row templates (shared by dashboard preview + full section view) ---------------- */
+function credentialRowHTML(c){
+  return `
+    <div class="sr-row">
+      <div>
+        <div class="sr-row-title">${escapeHTML(c.name)}</div>
+        <div class="sr-row-sub">${escapeHTML(c.type)} &middot; ${escapeHTML(c.login)}</div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="sr-dots" data-reveal-pass="${escapeAttr(c.password)}">••••••••</div>
+        <div class="sr-row-actions">
+          <button type="button" class="sr-icon-action" data-edit="credential" data-id="${c.id}" title="Edit"><i class="bi bi-pencil"></i></button>
+          <button type="button" class="sr-icon-action sr-danger-action" data-delete="credential" data-id="${c.id}" title="Delete"><i class="bi bi-trash"></i></button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+function contactRowHTML(c){
+  return `
+    <div class="sr-row">
+      <div class="d-flex align-items-center gap-2">
+        <div class="sr-avatar" style="width:30px;height:30px;font-size:.7rem;">${initials(c.name)}</div>
+        <div>
+          <div class="sr-row-title">${escapeHTML(c.name)}</div>
+          <div class="sr-row-sub">${escapeHTML(c.company || "")}${c.phone ? " &middot; " + escapeHTML(c.phone) : ""}${c.email ? " &middot; " + escapeHTML(c.email) : ""}</div>
+        </div>
+      </div>
+      <div class="sr-row-actions">
+        <button type="button" class="sr-icon-action" data-edit="contact" data-id="${c.id}" title="Edit"><i class="bi bi-pencil"></i></button>
+        <button type="button" class="sr-icon-action sr-danger-action" data-delete="contact" data-id="${c.id}" title="Delete"><i class="bi bi-trash"></i></button>
+      </div>
+    </div>
+  `;
+}
+function friendlyUrlLabel(rawUrl){
+  const url = normalizeUrl(rawUrl);
+  if(!url) return "";
+  let host = "", path = "";
+  try{
+    const u = new URL(url);
+    host = u.hostname.replace(/^www\./, "");
+    path = u.pathname;
+  }catch(e){
+    return rawUrl;
+  }
+  if(host === "docs.google.com"){
+    if(path.startsWith("/spreadsheets")) return "Google Sheets";
+    if(path.startsWith("/document")) return "Google Docs";
+    if(path.startsWith("/presentation")) return "Google Slides";
+    if(path.startsWith("/forms")) return "Google Forms";
+    return "Google Docs";
+  }
+  if(host === "drive.google.com") return "Google Drive";
+  if(host === "script.google.com") return "Google Apps Script";
+  if(host === "calendar.google.com") return "Google Calendar";
+  if(host === "forms.gle") return "Google Forms";
+  return host;
+}
+
+function linkRowHTML(l){
+  return `
+    <div class="sr-row">
+      <div class="d-flex align-items-center gap-2 sr-preview-trigger" data-preview-title="${escapeAttr(l.label)}" data-preview-url="${escapeAttr(l.url)}">
+        <span class="sr-teal-dot"></span>
+        <div>
+          <div class="sr-row-title">${escapeHTML(l.label)}</div>
+          <div class="sr-row-sub">${escapeHTML(friendlyUrlLabel(l.url))}</div>
+        </div>
+      </div>
+      <div class="sr-row-actions">
+        <button type="button" class="sr-icon-action" data-edit="link" data-id="${l.id}" title="Edit"><i class="bi bi-pencil"></i></button>
+        <button type="button" class="sr-icon-action sr-danger-action" data-delete="link" data-id="${l.id}" title="Delete"><i class="bi bi-trash"></i></button>
+      </div>
+    </div>
+  `;
+}
+function documentRowHTML(d, type){
+  type = type || "document";
+  const leftClass = d.fileLink ? "d-flex align-items-center gap-2 sr-preview-trigger" : "d-flex align-items-center gap-2";
+  const previewAttrs = d.fileLink ? `data-preview-title="${escapeAttr(d.fileName)}" data-preview-url="${escapeAttr(d.fileLink)}"` : "";
+  return `
+    <div class="sr-row">
+      <div class="${leftClass}" ${previewAttrs}>
+        <div class="sr-file-icon"></div>
+        <div>
+          <div class="sr-row-title">${escapeHTML(d.fileName)}</div>
+          <div class="sr-row-sub">${formatSize(d.sizeKB)}</div>
+        </div>
+      </div>
+      <div class="sr-row-actions">
+        <button type="button" class="sr-icon-action" data-edit="${type}" data-id="${d.id}" title="Edit"><i class="bi bi-pencil"></i></button>
+        <button type="button" class="sr-icon-action sr-danger-action" data-delete="${type}" data-id="${d.id}" title="Delete"><i class="bi bi-trash"></i></button>
+      </div>
+    </div>
+  `;
+}
+function eaDocumentRowHTML(d){ return documentRowHTML(d, "eaDocument"); }
+function idChipHTML(i){
+  const labelClass = i.fileLink ? "sr-id-chip-label sr-preview-trigger" : "sr-id-chip-label";
+  const previewAttrs = i.fileLink ? `data-preview-title="${escapeAttr(i.label)}" data-preview-url="${escapeAttr(i.fileLink)}"` : "";
+  return `
+    <div class="sr-id-chip">
+      <div class="${labelClass}" ${previewAttrs}>${escapeHTML(i.label)}</div>
+      <div class="sr-id-chip-actions">
+        <button type="button" class="sr-icon-action" data-edit="id" data-id="${i.id}" title="Edit"><i class="bi bi-pencil"></i></button>
+        <button type="button" class="sr-icon-action sr-danger-action" data-delete="id" data-id="${i.id}" title="Delete"><i class="bi bi-trash"></i></button>
+      </div>
+    </div>
+  `;
+}
+
+function renderCredentials(){
+  const el = document.getElementById("credentialsList");
+  if(!DB.credentials.length){ el.innerHTML = emptyState("No credentials saved yet."); return; }
+  el.innerHTML = DB.credentials.slice(0,6).map(credentialRowHTML).join("");
+}
+
+function renderContacts(){
+  const el = document.getElementById("contactsList");
+  if(!DB.contacts.length){ el.innerHTML = emptyState("No contacts yet."); return; }
+  el.innerHTML = DB.contacts.slice(0,6).map(contactRowHTML).join("");
+}
+
+function renderLinks(){
+  const el = document.getElementById("linksList");
+  if(!DB.links.length){ el.innerHTML = emptyState("No links saved yet."); return; }
+  el.innerHTML = DB.links.slice(0,6).map(linkRowHTML).join("");
+}
+
+function renderEADocuments(){
+  const el = document.getElementById("eaDocumentsList");
+  if(!DB.eaDocuments.length){ el.innerHTML = emptyState("No documents uploaded yet."); return; }
+  el.innerHTML = DB.eaDocuments.slice(0,6).map(eaDocumentRowHTML).join("");
+}
+
+function renderIDs(){
+  const el = document.getElementById("idsList");
+  if(!DB.ids.length){ el.innerHTML = emptyState("No IDs on file yet."); return; }
+  el.innerHTML = DB.ids.slice(0,6).map(i => `<div class="col-6 col-sm-4">${idChipHTML(i)}</div>`).join("");
+}
+
+/* ---------------- Section (full list) view ---------------- */
+const SECTION_META = {
+  credentials: {title:"Credentials", addType:"credential"},
+  contacts: {title:"Contacts", addType:"contact"},
+  links: {title:"Links", addType:"link"},
+  ids: {title:"ID's", addType:"id"},
+  eaDocuments: {title:"EA Document Vault", addType:"eaDocument"}
+};
+
+/* Sections that browse via folders instead of a flat list. Config drives all
+   the generic folder-grid / rename / delete / prefill behavior below, so
+   Links and EA Document Vault share one codepath instead of near-duplicate
+   implementations. */
+const FOLDER_SECTIONS = {
+  links: {itemsKey:"links", categoriesKey:"linkCategories", addItemType:"link", addFolderType:"linkFolder", rowFn:linkRowHTML, noun:"link"},
+  eaDocuments: {itemsKey:"eaDocuments", categoriesKey:"eaDocumentCategories", addItemType:"eaDocument", addFolderType:"eaDocumentFolder", rowFn:eaDocumentRowHTML, noun:"document"}
+};
+
+let currentView = "dashboard";
+let currentFolderCategory = {links:null, eaDocuments:null}; // null = showing the folder grid; a string (possibly "") = inside that folder
+
+function showDashboard(){
+  currentView = "dashboard";
+  document.getElementById("dashboardView").classList.remove("d-none");
+  document.getElementById("sectionView").classList.add("d-none");
+  document.querySelectorAll(".sr-nav-link").forEach(l=>l.classList.remove("active"));
+  document.querySelector('.sr-nav-link[data-section="dashboard"]').classList.add("active");
+  document.getElementById("sidebar").classList.remove("open");
+}
+
+function showSection(key){
+  const meta = SECTION_META[key];
+  if(!meta) return;
+  currentView = key;
+  document.getElementById("dashboardView").classList.add("d-none");
+  document.getElementById("sectionView").classList.remove("d-none");
+  document.querySelectorAll(".sr-nav-link").forEach(l=>l.classList.remove("active"));
+  const navLink = document.querySelector(`.sr-nav-link[data-section="${key}"]`);
+  if(navLink) navLink.classList.add("active");
+  document.getElementById("sectionTitle").textContent = meta.title;
+  document.getElementById("sectionAddBtn").textContent = "+ Add";
+  document.getElementById("sectionAddBtn").setAttribute("data-add", meta.addType);
+  document.getElementById("sectionAddBtn").removeAttribute("data-prefill-category");
+  document.getElementById("sidebar").classList.remove("open");
+  if(FOLDER_SECTIONS[key]){
+    currentFolderCategory[key] = null;
+    updateFolderSectionHeader(key);
+  }
+  renderSectionList(key);
+}
+
+function renderSectionList(key){
+  const el = document.getElementById("sectionList");
+  if(FOLDER_SECTIONS[key]){
+    el.className = "";
+    if(currentFolderCategory[key] === null){
+      renderFolderGrid(key, el);
+    } else {
+      renderItemsInFolder(key, el, currentFolderCategory[key]);
+    }
+    return;
+  }
+  const list = DB[key] || [];
+  if(!list.length){ el.innerHTML = emptyState("Nothing here yet."); el.className = ""; return; }
+  if(key === "credentials"){
+    el.className = "";
+    el.innerHTML = list.map(credentialRowHTML).join("");
+  } else if(key === "contacts"){
+    el.className = "";
+    el.innerHTML = list.map(contactRowHTML).join("");
+  } else if(key === "ids"){
+    el.className = "row g-2";
+    el.innerHTML = list.map(i => `<div class="col-6 col-md-4">${idChipHTML(i)}</div>`).join("");
+  }
+}
+
+/* ---------------- Generic folder navigation (Links, Personal/EA Document Vault) ---------------- */
+function renderFolderGrid(sectionKey, el){
+  const cfg = FOLDER_SECTIONS[sectionKey];
+  const cats = DB[cfg.categoriesKey] || [];
+  const items = DB[cfg.itemsKey] || [];
+  const countFor = (name) => items.filter(x => (x.category || "") === name).length;
+  const uncategorizedCount = countFor("");
+  let cards = cats.map(c => `
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="sr-folder-card" data-open-folder="${escapeAttr(c.name)}" data-folder-section="${sectionKey}">
+        <div class="sr-folder-actions">
+          <button type="button" class="sr-icon-action sr-folder-edit" data-edit="${cfg.addFolderType}" data-id="${c.id}" title="Rename folder"><i class="bi bi-pencil"></i></button>
+          <button type="button" class="sr-icon-action sr-danger-action" data-delete="${cfg.addFolderType}" data-id="${c.id}" title="Delete folder"><i class="bi bi-trash"></i></button>
+        </div>
+        <i class="bi bi-folder-fill"></i>
+        <div class="sr-folder-name">${escapeHTML(c.name)}</div>
+        <div class="sr-folder-count">${countFor(c.name)} ${cfg.noun}${countFor(c.name)===1?"":"s"}</div>
+      </div>
+    </div>
+  `).join("");
+  if(uncategorizedCount > 0){
+    cards += `
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="sr-folder-card" data-open-folder="" data-folder-section="${sectionKey}">
+          <i class="bi bi-folder2"></i>
+          <div class="sr-folder-name">Uncategorized</div>
+          <div class="sr-folder-count">${uncategorizedCount} ${cfg.noun}${uncategorizedCount===1?"":"s"}</div>
+        </div>
+      </div>
+    `;
+  }
+  el.innerHTML = cards ? `<div class="row g-2">${cards}</div>` : emptyState('No folders yet. Click "+ Add Folder" to create one.');
+}
+
+function renderItemsInFolder(sectionKey, el, categoryName){
+  const cfg = FOLDER_SECTIONS[sectionKey];
+  const items = (DB[cfg.itemsKey] || []).filter(x => (x.category || "") === categoryName);
+  el.innerHTML = items.length ? items.map(cfg.rowFn).join("") : emptyState(`No ${cfg.noun}s in this folder yet.`);
+}
+
+function openFolder(sectionKey, name){
+  currentFolderCategory[sectionKey] = name;
+  updateFolderSectionHeader(sectionKey);
+  renderSectionList(sectionKey);
+}
+
+function backToFolders(sectionKey){
+  currentFolderCategory[sectionKey] = null;
+  updateFolderSectionHeader(sectionKey);
+  renderSectionList(sectionKey);
+}
+
+function updateFolderSectionHeader(sectionKey){
+  const cfg = FOLDER_SECTIONS[sectionKey];
+  const meta = SECTION_META[sectionKey];
+  const category = currentFolderCategory[sectionKey];
+  const titleEl = document.getElementById("sectionTitle");
+  const addBtn = document.getElementById("sectionAddBtn");
+  if(category === null){
+    titleEl.textContent = meta.title;
+    addBtn.textContent = "+ Add Folder";
+    addBtn.setAttribute("data-add", cfg.addFolderType);
+    addBtn.removeAttribute("data-prefill-category");
+  } else {
+    titleEl.innerHTML = `<a href="#" class="sr-back-to-folders text-muted me-2" data-folder-section="${sectionKey}" style="text-decoration:none;font-size:1rem;"><i class="bi bi-arrow-left"></i></a>${escapeHTML(category || "Uncategorized")}`;
+    addBtn.textContent = `+ Add ${cfg.noun.charAt(0).toUpperCase()}${cfg.noun.slice(1)}`;
+    addBtn.setAttribute("data-add", cfg.addItemType);
+    addBtn.setAttribute("data-prefill-category", category);
+  }
+}
+
+/* ---------------- Row actions: reveal password, preview link/file, edit, delete ---------------- */
+const TYPE_TO_DBKEY = {
+  credential:"credentials", contact:"contacts", link:"links", id:"ids",
+  eaDocument:"eaDocuments",
+  linkFolder:"linkCategories", eaDocumentFolder:"eaDocumentCategories"
+};
+const DELETE_ACTION_MAP = {
+  credential:"deleteCredential", contact:"deleteContact", link:"deleteLink", id:"deleteID",
+  eaDocument:"deleteEADocument",
+  linkFolder:"deleteLinkCategory", eaDocumentFolder:"deleteEADocumentCategory"
+};
+const TYPE_LABEL = {
+  credential:"credential", contact:"contact", link:"link", id:"ID",
+  eaDocument:"document",
+  linkFolder:"folder", eaDocumentFolder:"folder"
+};
+
+document.addEventListener("click", function(e){
+  const revealEl = e.target.closest("[data-reveal-pass]");
+  if(revealEl){
+    const real = revealEl.getAttribute("data-reveal-pass");
+    revealEl.textContent = revealEl.textContent === real ? "••••••••" : real;
+    return;
+  }
+  const previewEl = e.target.closest(".sr-preview-trigger");
+  if(previewEl){
+    e.preventDefault();
+    openPreview(previewEl.getAttribute("data-preview-title"), previewEl.getAttribute("data-preview-url"));
+    return;
+  }
+  const editEl = e.target.closest("[data-edit]");
+  if(editEl){
+    e.preventDefault();
+    openEditModal(editEl.getAttribute("data-edit"), editEl.getAttribute("data-id"));
+    return;
+  }
+  const delEl = e.target.closest("[data-delete]");
+  if(delEl){
+    e.preventDefault();
+    handleDeleteClick(delEl.getAttribute("data-delete"), delEl.getAttribute("data-id"));
+    return;
+  }
+  const folderEl = e.target.closest("[data-open-folder]");
+  if(folderEl){
+    e.preventDefault();
+    openFolder(folderEl.getAttribute("data-folder-section"), folderEl.getAttribute("data-open-folder"));
+    return;
+  }
+  const backFoldersEl = e.target.closest(".sr-back-to-folders");
+  if(backFoldersEl){
+    e.preventDefault();
+    backToFolders(backFoldersEl.getAttribute("data-folder-section"));
+    return;
+  }
+});
+
+/* ---------------- Styled confirmation modal (replaces window.confirm) ---------------- */
+const confirmModalEl = document.getElementById("confirmModal");
+const confirmModal = new bootstrap.Modal(confirmModalEl);
+const confirmModalActionBtn = document.getElementById("confirmModalAction");
+let confirmResolver = null;
+
+function askConfirm(title, body, actionLabel){
+  document.getElementById("confirmModalTitle").textContent = title;
+  document.getElementById("confirmModalBody").textContent = body;
+  confirmModalActionBtn.textContent = actionLabel || "Delete";
+  confirmModalActionBtn.disabled = false;
+  confirmModal.show();
+  return new Promise(resolve => { confirmResolver = resolve; });
+}
+confirmModalActionBtn.addEventListener("click", function(){
+  confirmModal.hide();
+  if(confirmResolver) confirmResolver(true);
+  confirmResolver = null;
+});
+confirmModalEl.addEventListener("hidden.bs.modal", function(){
+  if(confirmResolver) confirmResolver(false);
+  confirmResolver = null;
+});
+
+let deleteInFlight = false;
+
+const FOLDER_TYPES = ["linkFolder", "documentFolder", "eaDocumentFolder"];
+
+async function handleDeleteClick(type, id){
+  const bodyText = FOLDER_TYPES.includes(type)
+    ? "This action cannot be undone. Items inside will move to Uncategorized, not get deleted."
+    : "This action cannot be undone.";
+  const ok = await askConfirm(
+    `Delete this ${TYPE_LABEL[type] || "item"}?`,
+    bodyText,
+    "Delete"
+  );
+  if(!ok) return;
+  if(deleteInFlight) return; // guard against a duplicate click while a slow fetch is still in flight
+  deleteInFlight = true;
+  try{
+    const res = await apiCall(DELETE_ACTION_MAP[type], {id});
+    if(res.ok){
+      refreshAll();
+    } else {
+      alert(res.error || "Could not delete.");
+    }
+  }catch(err){
+    alert("Could not reach the server: " + (err && err.message ? err.message : String(err)));
+  }finally{
+    deleteInFlight = false;
+  }
+}
+
+/* ---------------- Preview modal ---------------- */
+const previewModalEl = document.getElementById("previewModal");
+const previewModal = new bootstrap.Modal(previewModalEl);
+
+function normalizeUrl(url){
+  if(!url) return "";
+  return /^https?:\/\//i.test(url) ? url : "https://" + url;
+}
+
+function openPreview(title, rawUrl){
+  const url = normalizeUrl(rawUrl);
+  if(!url) return;
+  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  const embedUrl = driveMatch ? `https://drive.google.com/file/d/${driveMatch[1]}/preview` : url;
+  document.getElementById("previewModalTitle").textContent = title || "Preview";
+  document.getElementById("previewFrame").src = embedUrl;
+  document.getElementById("previewOpenBtn").href = url;
+  previewModal.show();
+}
+previewModalEl.addEventListener("hidden.bs.modal", function(){
+  document.getElementById("previewFrame").src = "about:blank";
+});
+
+function emptyState(msg){ return `<div class="sr-empty">${escapeHTML(msg)}</div>`; }
+function formatSize(kb){ return kb >= 1024 ? (kb/1024).toFixed(1)+" MB" : kb+" KB"; }
+function escapeHTML(str){
+  return String(str ?? "").replace(/[&<>"']/g, s => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
+}
+function escapeAttr(str){ return escapeHTML(str); }
+
+/* ---------------- Search ---------------- */
+document.getElementById("globalSearch").addEventListener("input", function(e){
+  const q = e.target.value.trim().toLowerCase();
+  if(!q){ renderAll(); return; }
+  const filtered = {
+    credentials: DB.credentials.filter(c => (c.name+c.login).toLowerCase().includes(q)),
+    contacts: DB.contacts.filter(c => (c.name+c.company+c.email).toLowerCase().includes(q)),
+    links: DB.links.filter(l => (l.label+l.url).toLowerCase().includes(q)),
+    linkCategories: DB.linkCategories,
+    ids: DB.ids.filter(i => i.label.toLowerCase().includes(q)),
+    eaDocuments: DB.eaDocuments.filter(d => d.fileName.toLowerCase().includes(q)),
+    eaDocumentCategories: DB.eaDocumentCategories
+  };
+  const original = DB;
+  DB = filtered;
+  renderCredentials(); renderContacts(); renderLinks(); renderEADocuments(); renderIDs();
+  if(currentView !== "dashboard") renderSectionList(currentView);
+  DB = original;
+});
+
+/* ---------------- Navigation ---------------- */
+document.querySelectorAll(".sr-nav-link[data-section]").forEach(link=>{
+  link.addEventListener("click", function(e){
+    e.preventDefault();
+    const key = this.getAttribute("data-section");
+    if(key === "dashboard"){ showDashboard(); } else { showSection(key); }
+  });
+});
+document.querySelectorAll("[data-section-link]").forEach(link=>{
+  link.addEventListener("click", function(e){
+    e.preventDefault();
+    showSection(this.getAttribute("data-section-link"));
+  });
+});
+document.getElementById("backToDashboard").addEventListener("click", function(e){
+  e.preventDefault();
+  showDashboard();
+});
+document.getElementById("menuToggle").addEventListener("click", function(){
+  document.getElementById("sidebar").classList.toggle("open");
+});
+
+/* ---------------- Add modals ---------------- */
+const FORM_DEFS = {
+  credential: {
+    title: "Add Credential",
+    action: "addCredential",
+    updateAction: "updateCredential",
+    fields: [
+      {name:"name", label:"Account Name", type:"text", required:true},
+      {name:"type", label:"Type", type:"select", options:["APP","APP/WEB","WEB"]},
+      {name:"login", label:"Login / Username", type:"text"},
+      {name:"password", label:"Password", type:"text"},
+      {name:"notes", label:"Notes", type:"textarea"}
+    ]
+  },
+  contact: {
+    title: "Add Contact",
+    action: "addContact",
+    updateAction: "updateContact",
+    fields: [
+      {name:"name", label:"Full Name", type:"text", required:true},
+      {name:"company", label:"Company", type:"text"},
+      {name:"phone", label:"Phone", type:"text"},
+      {name:"email", label:"Email", type:"email"}
+    ],
+    extra: {source:"manual"}
+  },
+  link: {
+    title: "Add Link",
+    action: "addLink",
+    updateAction: "updateLink",
+    fields: [
+      {name:"label", label:"Label", type:"text", required:true},
+      {name:"url", label:"URL", type:"text", required:true},
+      {name:"category", label:"Folder", type:"categorySelect", section:"links"}
+    ]
+  },
+  linkFolder: {
+    title: "Add Folder",
+    action: "addLinkCategory",
+    updateAction: "updateLinkCategory",
+    fields: [
+      {name:"name", label:"Folder Name", type:"text", required:true, placeholder:"e.g. Internal Tool"}
+    ]
+  },
+  id: {
+    title: "Add ID",
+    action: "addID",
+    updateAction: "updateID",
+    fields: [
+      {name:"label", label:"ID Label", type:"text", required:true, placeholder:"e.g. Company ID"},
+      {name:"file", label:"Upload File (optional, saves to Drive)", type:"file"},
+      {name:"fileLink", label:"...or paste an existing Drive link", type:"text"}
+    ]
+  },
+  eaDocument: {
+    title: "Add Document",
+    action: "addEADocument",
+    updateAction: "updateEADocument",
+    fields: [
+      {name:"fileName", label:"File Name", type:"text", required:true},
+      {name:"file", label:"Upload File (optional, saves to Drive)", type:"file"},
+      {name:"fileLink", label:"...or paste an existing Drive link", type:"text"},
+      {name:"category", label:"Folder", type:"categorySelect", section:"eaDocuments"}
+    ]
+  },
+  eaDocumentFolder: {
+    title: "Add Folder",
+    action: "addEADocumentCategory",
+    updateAction: "updateEADocumentCategory",
+    fields: [
+      {name:"name", label:"Folder Name", type:"text", required:true, placeholder:"e.g. Contracts"}
+    ]
+  }
+};
+
+const addModalEl = document.getElementById("addModal");
+const addModal = new bootstrap.Modal(addModalEl);
+let currentFormType = null;
+let currentEditId = null;
+let pendingCategory = null; // pre-selected folder when "+ Add" is opened from inside a folder
+
+document.querySelectorAll("[data-add]").forEach(btn=>{
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    pendingCategory = this.getAttribute("data-prefill-category");
+    openAddModal(this.getAttribute("data-add"));
+  });
+});
+
+function selectOptionsHTML(options, currentValue){
+  return options.map(o => `<option value="${escapeAttr(o)}" ${o === currentValue ? "selected" : ""}>${escapeHTML(o)}</option>`).join("");
+}
+
+function categorySelectHTML(sectionKey, selected){
+  const cfg = FOLDER_SECTIONS[sectionKey];
+  const cats = cfg ? (DB[cfg.categoriesKey] || []).map(c => c.name) : [];
+  const sel = selected || "";
+  let html = `<option value="" ${sel === "" ? "selected" : ""}>Uncategorized</option>`;
+  cats.forEach(name => {
+    html += `<option value="${escapeAttr(name)}" ${name === sel ? "selected" : ""}>${escapeHTML(name)}</option>`;
+  });
+  return html;
+}
+
+function openAddModal(type){
+  currentFormType = type;
+  currentEditId = null;
+  const def = FORM_DEFS[type];
+  document.getElementById("addModalTitle").textContent = def.title;
+  document.getElementById("addModalError").classList.add("d-none");
+  const form = document.getElementById("addModalForm");
+  form.innerHTML = def.fields.map(f => `
+    <div class="mb-3">
+      <label class="form-label small text-muted">${f.label}</label>
+      ${f.type === "textarea"
+        ? `<textarea class="form-control" name="${f.name}" rows="2"></textarea>`
+        : f.type === "categorySelect"
+        ? `<select class="form-select" name="${f.name}">${categorySelectHTML(f.section, pendingCategory)}</select>`
+        : f.type === "select"
+        ? `<select class="form-select" name="${f.name}">${selectOptionsHTML(f.options, null)}</select>`
+        : `<input type="${f.type}" class="form-control" name="${f.name}" placeholder="${f.placeholder || ""}" ${f.required ? "required" : ""}>`
+      }
+    </div>
+  `).join("");
+  addModal.show();
+}
+
+function openEditModal(type, id){
+  const dbKey = TYPE_TO_DBKEY[type];
+  const item = (DB[dbKey] || []).find(x => String(x.id) === String(id));
+  if(!item) return;
+  currentFormType = type;
+  currentEditId = item.id;
+  const def = FORM_DEFS[type];
+  document.getElementById("addModalTitle").textContent = def.title.replace(/^Add/, "Edit");
+  document.getElementById("addModalError").classList.add("d-none");
+  const form = document.getElementById("addModalForm");
+  form.innerHTML = def.fields.map(f => {
+    if(f.type === "file"){
+      const currentNote = item.fileLink
+        ? `Current file: <a href="${escapeAttr(item.fileLink)}" target="_blank" rel="noopener">view</a> — choose a new file to replace it.`
+        : "No file attached yet.";
+      return `<div class="mb-3">
+        <label class="form-label small text-muted">${f.label}</label>
+        <input type="file" class="form-control" name="${f.name}">
+        <div class="form-text text-muted">${currentNote}</div>
+      </div>`;
+    }
+    if(f.type === "textarea"){
+      return `<div class="mb-3">
+        <label class="form-label small text-muted">${f.label}</label>
+        <textarea class="form-control" name="${f.name}" rows="2">${escapeHTML(item[f.name] ?? "")}</textarea>
+      </div>`;
+    }
+    if(f.type === "categorySelect"){
+      return `<div class="mb-3">
+        <label class="form-label small text-muted">${f.label}</label>
+        <select class="form-select" name="${f.name}">${categorySelectHTML(f.section, item[f.name])}</select>
+      </div>`;
+    }
+    if(f.type === "select"){
+      return `<div class="mb-3">
+        <label class="form-label small text-muted">${f.label}</label>
+        <select class="form-select" name="${f.name}">${selectOptionsHTML(f.options, item[f.name])}</select>
+      </div>`;
+    }
+    return `<div class="mb-3">
+      <label class="form-label small text-muted">${f.label}</label>
+      <input type="${f.type}" class="form-control" name="${f.name}" value="${escapeAttr(item[f.name] ?? "")}" placeholder="${f.placeholder || ""}" ${f.required ? "required" : ""}>
+    </div>`;
+  }).join("");
+  addModal.show();
+}
+
+function setBtnLoading(btn, isLoading, loadingText){
+  if(isLoading){
+    btn.dataset.originalHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status"></span>${loadingText || "Saving..."}`;
+  } else {
+    btn.disabled = false;
+    if(btn.dataset.originalHtml !== undefined){
+      btn.innerHTML = btn.dataset.originalHtml;
+      delete btn.dataset.originalHtml;
+    }
+  }
+}
+
+function readFileAsBase64(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(",")[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function readFileAsDataURL(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function applyLogo(logoUrl){
+  [
+    {text: document.getElementById("loginLogoText"), img: document.getElementById("loginLogoImg")},
+    {text: document.getElementById("brandLogoText"), img: document.getElementById("brandLogoImg")}
+  ].forEach(({text, img}) => {
+    if(logoUrl){
+      img.src = logoUrl;
+      img.classList.remove("d-none");
+      text.classList.add("d-none");
+    } else {
+      img.classList.add("d-none");
+      img.removeAttribute("src");
+      text.classList.remove("d-none");
+    }
+  });
+}
+
+document.getElementById("addModalSubmit").addEventListener("click", async function(){
+  if(this.disabled) return; // guard against a duplicate click while a slow fetch is still in flight
+  const btn = this;
+  const def = FORM_DEFS[currentFormType];
+  const form = document.getElementById("addModalForm");
+  const errBox = document.getElementById("addModalError");
+  const data = {};
+  let valid = true;
+  let selectedFile = null;
+  for(const f of def.fields){
+    const input = form.querySelector(`[name="${f.name}"]`);
+    if(f.type === "file"){
+      if(input.files.length) selectedFile = input.files[0];
+      continue;
+    }
+    const val = input.value.trim();
+    if(f.required && !val) valid = false;
+    data[f.name] = f.type === "number" ? Number(val || 0) : val;
+  }
+  if(!valid){
+    errBox.textContent = "Please fill in the required fields.";
+    errBox.classList.remove("d-none");
+    return;
+  }
+  setBtnLoading(btn, true, "Saving...");
+  try{
+  if(selectedFile){
+    if(!data.fileName) data.fileName = selectedFile.name;
+    data.sizeKB = Math.round(selectedFile.size / 1024);
+    if(!DEMO_MODE){
+      try{
+        data.fileData = await readFileAsBase64(selectedFile);
+        data.fileMimeType = selectedFile.type;
+      }catch(err){
+        errBox.textContent = "Could not read the selected file.";
+        errBox.classList.remove("d-none");
+        return;
+      }
+    }
+  }
+  Object.assign(data, def.extra || {});
+    const res = currentEditId
+      ? await apiCall(def.updateAction, {id: currentEditId, entry: data})
+      : await apiCall(def.action, {entry: data});
+    if(res.ok){
+      addModal.hide();
+      currentEditId = null;
+      refreshAll();
+    } else {
+      errBox.textContent = res.error || "Could not save.";
+      errBox.classList.remove("d-none");
+    }
+  }catch(err){
+    errBox.textContent = "Could not reach the server: " + (err && err.message ? err.message : String(err));
+    errBox.classList.remove("d-none");
+  }finally{
+    setBtnLoading(btn, false);
+  }
+});
+
+/* ---------------- Scan business card ---------------- */
+const scanModal = new bootstrap.Modal(document.getElementById("scanModal"));
+document.getElementById("scanCardBtn").addEventListener("click", async function(){
+  const warningEl = document.getElementById("scanKeyWarning");
+  warningEl.classList.add("d-none"); // hide stale state while we check
+  scanModal.show();
+  try{
+    const res = await apiCall("checkSetup", {});
+    warningEl.classList.toggle("d-none", !!(res && res.groqConfigured));
+  }catch(err){
+    warningEl.classList.remove("d-none"); // can't confirm it's configured, so warn
+  }
+});
+
+document.getElementById("scanSubmitBtn").addEventListener("click", async function(){
+  if(this.disabled) return; // guard against a duplicate click while a slow fetch is still in flight
+  const btn = this;
+  const fileInput = document.getElementById("scanFileInput");
+  if(DEMO_MODE || !fileInput.files.length){
+    scanModal.hide();
+    openAddModal("contact");
+    return;
+  }
+  const file = fileInput.files[0];
+  const reader = new FileReader();
+  reader.onload = async function(){
+    const base64 = reader.result.split(",")[1];
+    setBtnLoading(btn, true, "Scanning...");
+    try{
+      const res = await apiCall("scanContact", {image: base64, mimeType: file.type});
+      if(res.ok){
+        scanModal.hide();
+        refreshAll();
+      } else {
+        scanModal.hide();
+        openAddModal("contact");
+      }
+    }catch(err){
+      scanModal.hide();
+      openAddModal("contact");
+    }finally{
+      setBtnLoading(btn, false);
+    }
+  };
+  reader.readAsDataURL(file);
+});
+
+/* ---------------- Boot ---------------- */
+/* ---------------- Settings ---------------- */
+const settingsModal = new bootstrap.Modal(document.getElementById("settingsModal"));
+let pendingLogoFile = null;
+let pendingRemoveLogo = false;
+
+document.getElementById("settingsBtn").addEventListener("click", function(){
+  document.getElementById("settingsError").classList.add("d-none");
+  document.getElementById("settingsSuccess").classList.add("d-none");
+  const session = getSession();
+  document.getElementById("settingsName").value = (session && session.name) || "";
+  document.getElementById("settingsCurrentPasscode").value = "";
+  document.getElementById("settingsNewPasscode").value = "";
+  document.getElementById("settingsNewPasscodeConfirm").value = "";
+  document.getElementById("settingsLogoFile").value = "";
+  pendingLogoFile = null;
+  pendingRemoveLogo = false;
+  const logoUrl = (session && session.logoUrl) || "";
+  const settingsLogoText = document.getElementById("settingsLogoText");
+  const settingsLogoImg = document.getElementById("settingsLogoImg");
+  if(logoUrl){
+    settingsLogoImg.src = logoUrl;
+    settingsLogoImg.classList.remove("d-none");
+    settingsLogoText.classList.add("d-none");
+  } else {
+    settingsLogoImg.classList.add("d-none");
+    settingsLogoText.classList.remove("d-none");
+  }
+  settingsModal.show();
+});
+
+document.getElementById("settingsLogoFile").addEventListener("change", function(){
+  const file = this.files[0];
+  if(!file) return;
+  const errBox = document.getElementById("settingsError");
+  if(file.size > 30 * 1024){
+    errBox.textContent = "That image is too large (" + Math.round(file.size/1024) + "KB). Please use a smaller/simpler image — a square icon under 30KB works best.";
+    errBox.classList.remove("d-none");
+    this.value = "";
+    return;
+  }
+  errBox.classList.add("d-none");
+  pendingLogoFile = file;
+  pendingRemoveLogo = false;
+  const reader = new FileReader();
+  reader.onload = function(){
+    document.getElementById("settingsLogoImg").src = reader.result;
+    document.getElementById("settingsLogoImg").classList.remove("d-none");
+    document.getElementById("settingsLogoText").classList.add("d-none");
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("settingsRemoveLogoBtn").addEventListener("click", function(){
+  pendingLogoFile = null;
+  pendingRemoveLogo = true;
+  document.getElementById("settingsLogoFile").value = "";
+  document.getElementById("settingsLogoImg").classList.add("d-none");
+  document.getElementById("settingsLogoText").classList.remove("d-none");
+});
+
+document.getElementById("settingsSubmit").addEventListener("click", async function(){
+  if(this.disabled) return; // guard against a duplicate click while a slow fetch is still in flight
+  const btn = this;
+  const errBox = document.getElementById("settingsError");
+  const okBox = document.getElementById("settingsSuccess");
+  errBox.classList.add("d-none");
+  okBox.classList.add("d-none");
+  const name = document.getElementById("settingsName").value.trim();
+  const current = document.getElementById("settingsCurrentPasscode").value;
+  const p1 = document.getElementById("settingsNewPasscode").value;
+  const p2 = document.getElementById("settingsNewPasscodeConfirm").value;
+
+  if(p1 || p2){
+    if(p1 !== p2){
+      errBox.textContent = "New passcodes don't match.";
+      errBox.classList.remove("d-none");
+      return;
+    }
+    if(p1.length < 4){
+      errBox.textContent = "New passcode must be at least 4 characters.";
+      errBox.classList.remove("d-none");
+      return;
+    }
+  }
+
+  const payload = { displayName: name };
+  if(p1){ payload.newPasscode = p1; payload.currentPasscode = current; }
+
+  setBtnLoading(btn, true, "Saving...");
+  try{
+    if(pendingLogoFile){
+      if(DEMO_MODE){
+        payload.logoUrl = await readFileAsDataURL(pendingLogoFile);
+      } else {
+        payload.logoData = await readFileAsBase64(pendingLogoFile);
+        payload.logoMimeType = pendingLogoFile.type;
+      }
+    } else if(pendingRemoveLogo){
+      payload.removeLogo = true;
+    }
+
+    const res = await apiCall("changePasscode", payload);
+    if(res.ok){
+      okBox.textContent = "Saved.";
+      okBox.classList.remove("d-none");
+      const session = getSession() || {};
+      session.name = name || session.name;
+      if(res.logoUrl !== undefined) session.logoUrl = res.logoUrl;
+      setSession(session);
+      document.getElementById("sidebarName").textContent = session.name;
+      document.getElementById("sidebarAvatar").textContent = initials(session.name);
+      document.getElementById("topbarAvatar").textContent = initials(session.name);
+      applyLogo(session.logoUrl || "");
+      setGreeting(session.name);
+      document.getElementById("settingsCurrentPasscode").value = "";
+      document.getElementById("settingsNewPasscode").value = "";
+      document.getElementById("settingsNewPasscodeConfirm").value = "";
+      pendingLogoFile = null;
+      pendingRemoveLogo = false;
+    } else {
+      errBox.textContent = res.error || "Could not save.";
+      errBox.classList.remove("d-none");
+    }
+  }catch(err){
+    errBox.textContent = "Could not reach the server: " + (err && err.message ? err.message : String(err));
+    errBox.classList.remove("d-none");
+  }finally{
+    setBtnLoading(btn, false);
+  }
+});
+
+/* ---------------- Boot ---------------- */
+(function boot(){
+  document.getElementById("demoHint").textContent = DEMO_MODE
+    ? "Demo mode: default passcode is '1234' (change it anytime in Settings)."
+    : "";
+  const session = getSession();
+  if(session){
+    showApp();
+  } else {
+    initLockScreen();
+  }
+})();
+</script>
+</body>
+</html>
